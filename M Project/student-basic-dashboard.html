@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Advanced HTML Tags Demo</title>
+</head>
+
+<body>
+
+<header>
+    <h1>Advanced HTML Tags Demonstration</h1>
+    <nav>
+        <a href="#about">About</a> |
+        <a href="#features">Features</a> |
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<main>
+
+<section id="about">
+    <article>
+        <h2>About Computer Science</h2>
+
+        <p>
+            <mark>Computer Science</mark> is the study of computers, algorithms,
+            and software. It is one of the fastest-growing fields in the world.
+        </p>
+
+        <p>
+            HTML stands for
+            <abbr title="HyperText Markup Language">HTML</abbr>.
+        </p>
+
+        <p>
+            Water formula: H<sub>2</sub>O
+        </p>
+
+        <p>
+            Einstein's equation: E = mc<sup>2</sup>
+        </p>
+
+        <p>
+            <del>Old syllabus</del>
+            <ins>Updated syllabus</ins>
+        </p>
+
+        <small>This is small-sized text.</small>
+    </article>
+</section>
+
+<section id="features">
+
+    <h2>Useful HTML Elements</h2>
+
+    <details>
+        <summary>Click to Learn More</summary>
+        <p>
+            HTML provides semantic elements that improve accessibility
+            and webpage structure.
+        </p>
+    </details>
+
+    <br>
+
+    <p>Course Progress</p>
+    <progress value="80" max="100"></progress>
+
+    <p>Battery Level</p>
+    <meter value="0.7">70%</meter>
+
+    <br><br>
+
+    <figure>
+        <img src="https://via.placeholder.com/300"
+             alt="Computer"
+             width="300">
+        <figcaption>A Sample Computer Image</figcaption>
+    </figure>
+
+    <blockquote>
+        "The computer was born to solve problems that did not exist before."
+    </blockquote>
+
+    <p>
+        Quote:
+        <q>Knowledge is power.</q>
+    </p>
+
+    <h3>Sample Code</h3>
+
+    <pre>
+<code>
+#include &lt;stdio.h&gt;
+
+int main() {
+    printf("Hello World");
+}
+</code>
+    </pre>
+
+    <p>
+        Copy using
+        <kbd>Ctrl</kbd> + <kbd>C</kbd>
+    </p>
+
+    <p>
+        Program Output:
+        <samp>Hello World</samp>
+    </p>
+
+    <p>
+        Variable Example:
+        <var>x</var> = 10
+    </p>
+
+</section>
+
+<section>
+
+    <h2>Audio Example</h2>
+
+    <audio controls>
+        <source src="audio.mp3" type="audio/mpeg">
+        Your browser does not support audio.
+    </audio>
+
+    <h2>Video Example</h2>
+
+    <video width="320" controls>
+        <source src="video.mp4" type="video/mp4">
+        Your browser does not support video.
+    </video>
+
+</section>
+
+<section>
+
+    <h2>Embedded Website</h2>
+
+    <iframe
+        src="https://example.com"
+        width="500"
+        height="250">
+    </iframe>
+
+</section>
+
+<section>
+
+    <h2>SVG Example</h2>
+
+    <svg width="200" height="120">
+        <circle cx="60" cy="60" r="40" fill="blue"/>
+        <rect x="120" y="30" width="60" height="60" fill="green"/>
+    </svg>
+
+</section>
+
+<section>
+
+    <h2>Canvas Example</h2>
+
+    <canvas id="myCanvas" width="250" height="120"
+            style="border:1px solid black;">
+    </canvas>
+
+    <script>
+        var c = document.getElementById("myCanvas");
+        var ctx = c.getContext("2d");
+
+        ctx.fillStyle = "red";
+        ctx.fillRect(20,20,100,60);
+
+        ctx.font = "18px Arial";
+        ctx.fillStyle = "black";
+        ctx.fillText("Canvas", 40, 100);
+    </script>
+
+</section>
+
+<section>
+<marquee behavior="scroll" direction="left">
+Welcome to HTML Programming!
+</marquee>
+    <h2>Template Example</h2>
+
+    <template id="message">
+        <p>This text comes from a template.</p>
+    </template>
+
+    <button onclick="showTemplate()">Show Template</button>
+
+    <div id="output"></div>
+
+    <script>
+        function showTemplate() {
+            const temp = document.getElementById("message");
+            const copy = temp.content.cloneNode(true);
+            document.getElementById("output").appendChild(copy);
+        }
+    </script>
+
+</section>
+
+<aside>
+    <h3>Did You Know?</h3>
+    <p>
+        HTML5 introduced semantic tags like
+        <code>&lt;article&gt;</code>,
+        <code>&lt;section&gt;</code>,
+        and <code>&lt;nav&gt;</code>.
+    </p>
+</aside>
+
+<section id="contact">
+
+    <h2>Contact</h2>
+
+    <address>
+        Email: student@example.com <br>
+        Phone: +91 9876543210
+    </address>
+
+    <p>
+        Current Time:
+        <time datetime="2026-06-30">June 30, 2026</time>
+    </p>
+
+    <p>
+        Book Reference:
+        <cite>Introduction to Computer Science</cite>
+    </p>
+
+</section>
+
+<dialog open>
+    Welcome! This is a dialog box.
+</dialog>
+
+<noscript>
+    JavaScript is disabled in your browser.
+</noscript>
+
+</main>
+
+<footer>
+    <p>&copy; 2026 HTML Advanced Tags Demo</p>
+</footer>
+
+</body>
+</html>

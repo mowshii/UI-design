@@ -1,0 +1,32 @@
+body {
+    background: linear-gradient(45deg, #2b1055, #7597de);
+    font-family: Arial;
+    color: white;
+}
+
+.box {
+    width: 400px;
+    margin: 50px auto;
+    background: rgba(255,255,255,0.1);
+    padding: 20px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin: 5px 0;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    background: #a855f7;
+    border: none;
+    color: white;
+}
+
+li {
+    margin-top: 10px;
+}

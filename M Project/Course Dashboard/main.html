@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Advanced HTML UI</title>
+
+<style>
+/* ===== GLOBAL ===== */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #2b1b3f;
+    color: #eee;
+    overflow-x: hidden;
+}
+
+/* ===== HEADER ===== */
+header {
+    background: #3a2356;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 8px 8px 20px #1a0f25, -8px -8px 20px #4d2f73;
+    animation: fadeDown 1s ease;
+}
+
+header h1 {
+    color: #d8a7ff;
+    margin: 0;
+}
+
+/* ===== NAV ===== */
+nav a {
+    color: #fff;
+    margin: 0 10px;
+    text-decoration: none;
+    padding: 8px 15px;
+    border-radius: 20px;
+    background: #3a2356;
+    box-shadow: inset 3px 3px 6px #1a0f25,
+                inset -3px -3px 6px #4d2f73;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #d8a7ff;
+    transform: scale(1.1);
+}
+
+/* ===== MAIN LAYOUT ===== */
+main {
+    padding: 20px;
+}
+
+/* ===== SECTIONS AS NEUMORPHIC CARDS ===== */
+section {
+    background: #3a2356;
+    margin: 20px auto;
+    padding: 20px;
+    border-radius: 20px;
+    max-width: 900px;
+    box-shadow: 10px 10px 25px #1a0f25,
+                -10px -10px 25px #4d2f73;
+    animation: fadeUp 1s ease;
+}
+
+/* ===== TEXT ===== */
+h2, h3 {
+    color: #d8a7ff;
+}
+
+p {
+    line-height: 1.6;
+}
+
+/* ===== DETAILS ===== */
+details {
+    background: #2b1b3f;
+    padding: 10px;
+    border-radius: 10px;
+    box-shadow: inset 3px 3px 8px #1a0f25,
+                inset -3px -3px 8px #4d2f73;
+}
+
+/* ===== PROGRESS & METER ===== */
+progress, meter {
+    width: 100%;
+    height: 20px;
+}
+
+/* ===== IMAGE ===== */
+img {
+    border-radius: 15px;
+    box-shadow: 5px 5px 15px #1a0f25;
+}
+
+/* ===== CODE BLOCK ===== */
+pre {
+    background: #2b1b3f;
+    padding: 10px;
+    border-radius: 10px;
+    overflow-x: auto;
+    box-shadow: inset 3px 3px 8px #1a0f25,
+                inset -3px -3px 8px #4d2f73;
+}
+
+/* ===== BUTTON ===== */
+button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 25px;
+    background: #3a2356;
+    color: white;
+    cursor: pointer;
+    box-shadow: 5px 5px 15px #1a0f25,
+                -5px -5px 15px #4d2f73;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+    color: #d8a7ff;
+}
+
+/* ===== FOOTER ===== */
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #3a2356;
+    box-shadow: 8px -8px 20px #1a0f25;
+    margin-top: 30px;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeUp {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+@keyframes fadeDown {
+    from {opacity: 0; transform: translateY(-20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 600px) {
+    nav a {
+        display: block;
+        margin: 10px 0;
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+    <h1>Advanced HTML Futuristic UI</h1>
+    <nav>
+        <a href="#about">About</a>
+        <a href="#features">Features</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<main>
+
+<section id="about">
+    <h2>About Computer Science</h2>
+    <p><mark>Computer Science</mark> is the study of algorithms, software, and systems.</p>
+    <p>HTML stands for <abbr title="HyperText Markup Language">HTML</abbr>.</p>
+    <p>H<sub>2</sub>O and E = mc<sup>2</sup></p>
+</section>
+
+<section id="features">
+    <h2>Interactive Features</h2>
+
+    <details>
+        <summary>Click to Expand</summary>
+        <p>This is a futuristic neumorphism card effect.</p>
+    </details>
+
+    <br>
+
+    <progress value="70" max="100"></progress>
+
+    <br><br>
+
+    <figure>
+        <img src="https://via.placeholder.com/300" width="300">
+        <figcaption>Neumorphic Styled Image</figcaption>
+    </figure>
+
+    <blockquote>"Technology shapes the future."</blockquote>
+
+    <pre><code>console.log("Hello World");</code></pre>
+
+    <button onclick="alert('Hello!')">Click Me</button>
+</section>
+
+<section id="contact">
+    <h2>Contact</h2>
+    <address>
+        Email: example@mail.com
+    </address>
+
+    <p>Time: <time>2026</time></p>
+</section>
+
+</main>
+
+<footer>
+    <p>© 2026 Futuristic HTML UI</p>
+</footer>
+
+</body>
+</html>

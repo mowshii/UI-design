@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Notes App</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #2b1b3f;
+    color: white;
+}
+
+/* HEADER */
+header {
+    text-align: center;
+    padding: 20px;
+    background: #3a2356;
+    box-shadow: 0 5px 15px #1a0f25;
+}
+
+h1 {
+    margin: 0;
+    color: #d8a7ff;
+}
+
+/* CONTAINER */
+.container {
+    width: 90%;
+    max-width: 800px;
+    margin: 20px auto;
+}
+
+/* INPUT BOX */
+.input-box {
+    display: flex;
+    gap: 10px;
+}
+
+input, textarea {
+    flex: 1;
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    background: #3a2356;
+    color: white;
+    box-shadow: inset 3px 3px 8px #1a0f25,
+                inset -3px -3px 8px #4d2f73;
+}
+
+textarea {
+    height: 80px;
+    resize: none;
+}
+
+/* BUTTON */
+button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 10px;
+    background: #3a2356;
+    color: #d8a7ff;
+    cursor: pointer;
+    box-shadow: 5px 5px 15px #1a0f25,
+                -5px -5px 15px #4d2f73;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+/* NOTES */
+.notes {
+    margin-top: 20px;
+    display: grid;
+    gap: 15px;
+}
+
+.note {
+    background: #3a2356;
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: 8px 8px 20px #1a0f25,
+                -8px -8px 20px #4d2f73;
+    position: relative;
+}
+
+.note h3 {
+    margin: 0 0 10px 0;
+    color: #d8a7ff;
+}
+
+.note p {
+    margin: 0;
+}
+
+/* DELETE BUTTON */
+.delete-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: red;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 25px;
+    height: 25px;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>My Personal Notes App</h1>
+</header>
+
+<div class="container">
+
+    <div class="input-box">
+        <input id="title" type="text" placeholder="Note Title">
+    </div>
+
+    <br>
+
+    <div class="input-box">
+        <textarea id="content" placeholder="Write your note..."></textarea>
+    </div>
+
+    <br>
+
+    <button onclick="addNote()">Add Note</button>
+
+    <div class="notes" id="notesContainer"></div>
+
+</div>
+
+<script>
+// Load notes when page starts
+let notes = JSON.parse(localStorage.getItem("notes")) || [];
+
+function displayNotes() {
+    const container = document.getElementById("notesContainer");
+    container.innerHTML = "";
+
+    notes.forEach((note, index) => {
+        container.innerHTML += `
+        <div class="note">
+            <button class="delete-btn" onclick="deleteNote(${index})">X</button>
+            <h3>${note.title}</h3>
+            <p>${note.content}</p>
+        </div>
+        `;
+    });
+}
+
+// Add note
+function addNote() {
+    let title = document.getElementById("title").value;
+    let content = document.getElementById("content").value;
+
+    if (title === "" || content === "") {
+        alert("Please fill both fields!");
+        return;
+    }
+
+    notes.push({ title, content });
+
+    localStorage.setItem("notes", JSON.stringify(notes));
+
+    document.getElementById("title").value = "";
+    document.getElementById("content").value = "";
+
+    displayNotes();
+}
+
+// Delete note
+function deleteNote(index) {
+    notes.splice(index, 1);
+    localStorage.setItem("notes", JSON.stringify(notes));
+    displayNotes();
+}
+
+// Initial display
+displayNotes();
+</script>
+
+</body>
+</html>
